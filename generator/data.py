@@ -22,9 +22,9 @@ REVIEWS=[
 SNIPPETS=["Friendly staff, great haircut, and great price!","Excellent service, great hair cut, nice fellas."]
 # services: id, name, peg text, icon, blurb, sources, photo
 SERVICES=[
- ("mens","Men\u2019s haircuts","MEN'S CUTS","shears","The shop\u2019s bread and butter. Their website says they specialize in men\u2019s and boys\u2019 haircuts, and Google describes \u201cquality barber haircuts and shaves at affordable prices.\u201d",["Their website","Google description"],"chair"),
- ("boys","Boys\u2019 haircuts","BOYS' CUTS","comb","Bring the kids along. Boys\u2019 cuts are part of what the shop says it specializes in, and Google lists the shop as good for kids.",["Their website","Google: good for kids"],None),
- ("senior","Senior cuts","SENIOR CUTS","clippers","A regular stop for Palm Coast\u2019s seniors. One Google reviewer wrote in November 2026 that his senior cut was $17.00 and called it \u201ca great value.\u201d Call for current prices.",["Customer review"],"elder"),
- ("shaves","Shaves","SHAVES","razor","Old-school shaves are on the menu, per the shop\u2019s Google description: \u201cquality barber haircuts and shaves.\u201d",["Google description"],None),
- ("beard","Beard trims","BEARD TRIMS","comb2","Keep it tidy between cuts. \u201cBeard trim\u201d comes up as a topic in the shop\u2019s Google reviews. Ask at the chair.",["Google review topics"],None),
+ ("mens","Men\u2019s haircuts","MEN'S CUTS","shears","The shop\u2019s bread and butter: quality barber haircuts at affordable prices, the way you like it.",[],"chair"),
+ ("boys","Boys\u2019 haircuts","BOYS' CUTS","comb","Bring the kids along. Boys\u2019 cuts are one of our specialties, and kids are always welcome.",[],None),
+ ("senior","Senior cuts","SENIOR CUTS","clippers","A regular stop for Palm Coast\u2019s seniors, with a classic cut at a great value. Call for current prices.",[],"elder"),
+ ("shaves","Shaves","SHAVES","razor","Old-school shaves are on the menu, done the classic way.",[],None),
+ ("beard","Beard trims","BEARD TRIMS","comb2","Keep it tidy between cuts. Ask at the chair.",[],None),
 ]

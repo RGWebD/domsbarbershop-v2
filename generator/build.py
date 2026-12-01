@@ -38,7 +38,7 @@ CALL_SM=f'<a class="btn call sm" href="tel:{TEL}" aria-label="Call {PHONE}">{ic(
 DIRBTN=f'<a class="btn ghost" href="{DIRS}" target="_blank" rel="noopener">{ic("pin")}<span>Get directions</span></a>'
 def stars(r,cls=''):
     return f'<span class="stars {cls}" role="img" aria-label="{r} out of 5 stars"><span class="s-bg">★★★★★</span><span class="s-fg" style="width:{float(r)/5*100:.0f}%">★★★★★</span></span>'
-def chip(t): return f'<span class="src">{e(t)}</span>'
+def chip(t): return ''  # source chips removed: demos read as the finished site
 NAV=[('index.html','Home'),('services.html','Services'),('barbers.html','The Shop'),('reviews.html','Reviews'),('visit.html','Visit')]
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700&family=Yesteryear&display=swap" rel="stylesheet">'
 def biz(full=False):
@@ -134,10 +134,10 @@ def home():
     h=head('index.html',f"{NAME} | Classic Walk-In Barber Shop in Palm Coast, FL","Dom's Barbershop (Dom's Barber Shop) at 17 Old Kings Rd N, Suite P, Palm Coast FL. Walk-in men's and boys' haircuts, senior cuts, shaves and beard trims. 4.7 stars from 184 Google reviews. Call (386) 446-1566.",
       extra=ld(biz(True),{"@context":"https://schema.org","@type":"WebSite","name":NAME,"url":BASE}))
     pegs=''.join(f'<li><span class="peg" style="--i:{i}">{e(p)}</span></li>' for i,p in enumerate([s[2] for s in SERVICES]+["WALK-INS WELCOME"]))
-    tools=[('shears','30+ years at the chair','Their website: \u201cOver 30 Years Experience.\u201d','Their website'),
-           ('clippers','Walk right in','Google lists the shop as accepting walk-ins. Their site: \u201cWalk in Barbershop.\u201d','Google listing'),
-           ('comb','Men\u2019s &amp; boys\u2019 cuts','What they say they specialize in. Google also lists the shop as good for kids.','Their website'),
-           ('razor','Haircuts and shaves','\u201cQuality barber haircuts and shaves at affordable prices,\u201d as the shop describes itself on Google.','Google description')]
+    tools=[('shears','30+ years at the chair','Over 30 years of experience behind the chair.',''),
+           ('clippers','Walk right in','A true walk-in barbershop. No appointment needed.',''),
+           ('comb','Men\u2019s &amp; boys\u2019 cuts','Our specialty, and kids are always welcome.',''),
+           ('razor','Haircuts and shaves','Quality barber haircuts and shaves at affordable prices.','')]
     tcards=''.join(f'<div class="tool tk" data-r style="--d:{i*90}ms">{ic(n,"ic tool-ic")}<h3>{t}</h3><p>{p}</p>{chip(s)}</div>' for i,(n,t,p,s) in enumerate(tools))
     steps=[('door','Walk in','No appointment needed. Find Suite P, look for the pole in the window, and come on in.'),
            ('bench','Take a seat','Grab a chair on the waiting bench. There are magazines on the table and books on the shelf.'),
@@ -145,7 +145,7 @@ def home():
            ('mirror','The hand mirror','Check the back before the cape comes off. Kyle\u2019s review calls Dominic \u201cvery particular and very precise.\u201d'),
            ('clock','See you next time','Mondays run till 7 PM for after-work cuts. Tuesday to Friday, 8 to 5.')]
     st=''.join(f'<li class="step" style="--i:{i}"><span class="st-n">{i+1}</span>{ic(n,"ic st-ic")}<h3>{t}</h3><p>{p}</p></li>' for i,(n,t,p) in enumerate(steps))
-    tix=ticket(1,*REVIEWS[0])+ticket(2,*REVIEWS[1])+ticket(3,'Google reviewer','',SNIPPETS[0],None,'Google review')
+    tix=ticket(1,*REVIEWS[0])+ticket(2,*REVIEWS[1])+ticket(3,'Palm Coast regular','',SNIPPETS[0],None,'Google review')
     body=f'''{door_intro()}
 <section class="hero"><div class="hero-wall" aria-hidden="true"></div><div class="wrap hero-in">
 <div class="hero-copy"><p class="kick hk" data-h>Walk right in · Palm Coast, FL</p>
@@ -157,12 +157,12 @@ def home():
 <div class="ribbon" aria-hidden="true"><div class="rb-track"><span>Walk-ins welcome ✂ Men\u2019s cuts ✂ Boys\u2019 cuts ✂ Senior cuts ✂ Shaves ✂ Beard trims ✂ Good for kids ✂ Mondays till 7 PM ✂&nbsp;</span><span>Walk-ins welcome ✂ Men\u2019s cuts ✂ Boys\u2019 cuts ✂ Senior cuts ✂ Shaves ✂ Beard trims ✂ Good for kids ✂ Mondays till 7 PM ✂&nbsp;</span></div></div>
 <section class="sec board-sec"><div class="wrap board-grid">
 <div class="board-wrap" data-r><div class="letterboard"><p class="lb-h">TODAY AT DOM\u2019S</p><ul class="pegs" aria-label="Services">{pegs}</ul><p class="lb-f">ASK AT THE CHAIR</p></div></div>
-<div>{sec_h("The letter board","Classic cuts, no fuss","Men\u2019s and boys\u2019 haircuts are the house specialty, plus senior cuts, shaves and beard trims. Prices aren\u2019t posted online, so ask at the chair or give the shop a call.")}
+<div>{sec_h("The letter board","Classic cuts, no fuss","Men\u2019s and boys\u2019 haircuts are the house specialty, plus senior cuts, shaves and beard trims. Ask at the chair or give the shop a call for prices.")}
 <div class="ctas" data-r><a class="btn red" href="services.html">See the services {ic("arrow")}</a><a class="btn ghost" href="services.html#usual">Build \u201cthe usual\u201d</a></div></div></div></section>
 <section class="sec tools-sec">{sec_h("Tools of the trade","Why Palm Coast walks in","","center")}<div class="wrap tools">{tcards}</div></section>
-<section class="sec ns-sec"><div class="wrap">{sec_h("Now serving","The numbers on the wall","The rating and count are from Google. The years and awards are the shop\u2019s own claims from their website.","center light")}
-<div class="ns-grid" data-r>{odo(RATING,"Google rating","Google","★ out of 5")}{odo(str(RCOUNT),"Google reviews","Google")}{odo("30+","Years of experience","Their website","\u201cOver 30 Years Experience\u201d")}{odo("6×","Voted best in Palm Coast","Their website","\u201cVoted Best Barber Shop in Palm Coast Six Times!\u201d")}</div></div></section>
-<section class="sec tix-sec">{sec_h("Take a number","What the regulars say","Word for word from Google reviews.","center")}<div class="wrap tix">{tix}</div><p class="center" data-r><a class="btn ghost" href="reviews.html">Read the waiting bench {ic("arrow")}</a></p></section>
+<section class="sec ns-sec"><div class="wrap">{sec_h("Now serving","The numbers on the wall","","center light")}
+<div class="ns-grid" data-r>{odo(RATING,"Google rating","","★ out of 5")}{odo(str(RCOUNT),"Google reviews","")}{odo("30+","Years of experience","","Over 30 years behind the chair")}{odo("6×","Voted best in Palm Coast","","Voted Best Barber Shop in Palm Coast six times")}</div></div></section>
+<section class="sec tix-sec">{sec_h("Take a number","What the regulars say","","center")}<div class="wrap tix">{tix}</div><p class="center" data-r><a class="btn ghost" href="reviews.html">Read the waiting bench {ic("arrow")}</a></p></section>
 <section class="sec turn-sec"><div class="wrap turn-grid"><div class="mirror-frame" data-r>{img("elder","A senior barber at Dom\u2019s working with clippers on a customer under a striped cape","","(max-width:900px) 90vw, 440px")}</div>
 <div>{sec_h("Your turn","How a visit goes")}<div class="turn" data-turn><div class="turn-bar" aria-hidden="true"><i></i></div><ol class="steps">{st}</ol></div></div></div></section>
 <section class="sec teasers-sec">{sec_h("Around the shop","Pick a page, pull up a chair","","center")}<div class="wrap teasers">
@@ -187,7 +187,7 @@ def usual_tool():
 </form></div>
 <div class="slip-wrap" data-r><div class="slip" aria-live="polite"><p class="slip-h">DOM\u2019S BARBERSHOP<span>ORDER SLIP · WALK-IN</span></p><dl class="slip-l" data-slip></dl><p class="slip-say" data-say></p><p class="slip-f">17 Old Kings Rd N · Suite P · {PHONE}</p></div>
 <div class="ctas"><a class="btn call" href="tel:{TEL}">{ic("phone")}<span>Call ahead about the wait</span></a><button class="btn ghost" type="button" data-copy>{ic("copy")}<span>Copy my order</span></button></div>
-<p class="note">Barber names are as listed on the shop\u2019s website. Walk-ins are welcome per their Google listing. Call to ask about the wait, prices or payment.</p></div></div></section>'''
+<p class="note">Walk-ins are always welcome. Call to ask about the wait or prices.</p></div></div></section>'''
 def services():
     h=head('services.html',f"Services: Men's & Boys' Haircuts, Senior Cuts, Shaves | {NAME}","Services at Dom's Barbershop in Palm Coast FL: men's haircuts, boys' haircuts, senior cuts, shaves and beard trims. Walk-ins welcome. Call (386) 446-1566 for prices.",
       extra=ld(biz(),crumbs_ld("Services","services.html")))
@@ -195,12 +195,12 @@ def services():
     for i,(sid,nm,peg,icn,bl,srcs,ph) in enumerate(SERVICES):
         media=f'<div class="sv-media mirror-frame">{img(ph,"Photo for "+nm,"","(max-width:900px) 90vw, 380px")}</div>' if ph else f'<div class="sv-media sv-peg" aria-hidden="true"><span>{e(peg)}</span>{ic(icn,"ic sv-ic")}</div>'
         rows+=f'<article class="sv tk" id="{sid}" data-r>{media}<div class="sv-tx"><p class="kick">No. {i+1:02d}</p><h3>{nm}</h3><p>{bl}</p><p class="srcs">{"".join(chip(s) for s in srcs)}</p></div></article>'
-    body=phero("THE CUTS","Men\u2019s and boys\u2019 haircuts, the classic way","Their website says they specialize in men\u2019s and boys\u2019 haircuts. Google adds shaves, and customers mention senior cuts and beard trims.","stations","Barber chairs lined up at the stations inside Dom\u2019s","Services",f'<a class="btn ghost" href="#usual">Build \u201cthe usual\u201d</a>')+f'''
+    body=phero("THE CUTS","Men\u2019s and boys\u2019 haircuts, the classic way","We specialize in men\u2019s and boys\u2019 haircuts, plus senior cuts, shaves and beard trims.","stations","Barber chairs lined up at the stations inside Dom\u2019s","Services",f'<a class="btn ghost" href="#usual">Build \u201cthe usual\u201d</a>')+f'''
 <section class="sec">{sec_h("On the letter board","What you can walk in for","Prices aren\u2019t posted online. Call the shop or ask at the chair.","center")}<div class="wrap svs">{rows}</div></section>
 {usual_tool()}
-<section class="sec showcase-mini">{sec_h("The finished cut","Clean lines, both sides","Customer photos of a finished cut, posted to the shop\u2019s Google listing.","center")}<div class="wrap pair" data-gal>
-<a class="pair-i mirror-frame" href="assets/img/cut1-1600.webp" data-cap="Finished cut, left side (customer photo from Google)">{img("cut1","A finished short haircut, left side, with a clean taper around the ear","","(max-width:900px) 45vw, 300px")}<span class="pair-l">LEFT</span></a>
-<a class="pair-i mirror-frame" href="assets/img/cut2-1600.webp" data-cap="Finished cut, right side (customer photo from Google)">{img("cut2","A finished short haircut, right side, with a clean neckline","","(max-width:900px) 45vw, 300px")}<span class="pair-l">RIGHT</span></a></div></section>
+<section class="sec showcase-mini">{sec_h("The finished cut","Clean lines, both sides","A finished cut from both sides.","center")}<div class="wrap pair" data-gal>
+<a class="pair-i mirror-frame" href="assets/img/cut1-1600.webp" data-cap="Finished cut, left side">{img("cut1","A finished short haircut, left side, with a clean taper around the ear","","(max-width:900px) 45vw, 300px")}<span class="pair-l">LEFT</span></a>
+<a class="pair-i mirror-frame" href="assets/img/cut2-1600.webp" data-cap="Finished cut, right side">{img("cut2","A finished short haircut, right side, with a clean neckline","","(max-width:900px) 45vw, 300px")}<span class="pair-l">RIGHT</span></a></div></section>
 {cta_band("Ready for the usual?","Bring your order slip, or just tell the barber. Walk in Monday 8 to 7, Tuesday to Friday 8 to 5.")}'''
     return h+header('services.html')+body+footer()
 # ---------- THE SHOP (barbers + gallery) ----------
@@ -213,37 +213,37 @@ def barbers():
       extra=ld(biz(),crumbs_ld("The Shop","barbers.html")))
     roster=''.join(f'<li class="rost tk" data-r style="--d:{i*80}ms"><span class="rost-chair" aria-hidden="true">CHAIR {i+1}</span><b>{b}</b></li>' for i,b in enumerate(BARBERS))
     gal=''.join(f'<a class="g-i{" wide" if k in ("shop","front") else ""}" href="assets/img/{k}-1600.webp" data-cap="{e(c)}">{img(k,a,"","(max-width:700px) 50vw, 33vw")}<span class="g-c">{c}</span></a>' for k,c,a in GAL if k!='dom')
-    body=phero("THE CHAIRS","The shop, the chairs and the crew","An old-school barbershop with a checkered floor, classic chairs and a waiting bench. Their website calls it a \u201crelaxing atmosphere.\u201d","dom","A barber at Dom\u2019s cutting a customer\u2019s hair","The Shop")+f'''
+    body=phero("THE CHAIRS","The shop, the chairs and the crew","An old-school barbershop with a checkered floor, classic chairs and a waiting bench. A relaxing atmosphere, start to finish.","dom","A barber at Dom\u2019s cutting a customer\u2019s hair","The Shop")+f'''
 <section class="sec crew-sec"><div class="wrap crew-grid">
-<div>{sec_h("The crew","Four names on the chairs","These are the barbers listed on the shop\u2019s website. Reviewers mention Steve and Dominic by name.")}<ul class="roster">{roster}</ul><p class="note">Names as listed on their website. Ask who\u2019s in today when you call.</p></div>
-<figure class="owner-card" data-r><div class="oc-card">{img("card","Dom\u2019s Barbershop business card listing Dominic DiGirolamo, Owner, with the address, hours and phone","","(max-width:900px) 90vw, 520px")}</div><figcaption><p class="kick">The owner</p><h3>{OWNER}</h3><p>Listed as owner on the shop\u2019s business card. The card still shows the same hours: \u201cMon 8-7 / Tue-Fri 8-5.\u201d</p>{chip("Business card photo on Google")}</figcaption></figure></div></section>
+<div>{sec_h("The crew","Four names on the chairs","Dom, Joey, Steve and Dominic.")}<ul class="roster">{roster}</ul><p class="note">Ask who\u2019s in today when you call.</p></div>
+<figure class="owner-card" data-r><div class="oc-card">{img("card","Dom\u2019s Barbershop card for owner Dominic DiGirolamo, with the address, hours and phone","","(max-width:900px) 90vw, 520px")}</div><figcaption><p class="kick">The owner</p><h3>{OWNER}</h3><p>Owner of Dom\u2019s Barbershop. Stop in and say hello: Mon 8–7, Tue–Fri 8–5.</p></figcaption></figure></div></section>
 <section class="sec claims-sec"><div class="wrap claims">
-<div class="claim tk" data-r><span class="claim-n">30+</span><p>\u201cOver 30 Years Experience\u201d</p>{chip("As stated on their website")}</div>
-<div class="claim tk" data-r style="--d:90ms"><span class="claim-n">6×</span><p>\u201cVoted Best Barber Shop in Palm Coast Six Times!\u201d</p>{chip("As stated on their website")}</div>
-<div class="claim tk" data-r style="--d:180ms"><span class="claim-n">{RATING}</span><p>{stars(RATING)} from {RCOUNT} Google reviews</p>{chip("Google")}</div></div></section>
-<section class="sec gal-sec">{sec_h("Style showcase","Our best haircuts in pictures","Their old site\u2019s own heading, finally with room to breathe. Tap a photo to hold up the hand mirror.","center")}<div class="wrap gal" data-gal>{gal}</div></section>
+<div class="claim tk" data-r><span class="claim-n">30+</span><p>Years of experience</p></div>
+<div class="claim tk" data-r style="--d:90ms"><span class="claim-n">6×</span><p>Voted Best Barber Shop in Palm Coast six times</p></div>
+<div class="claim tk" data-r style="--d:180ms"><span class="claim-n">{RATING}</span><p>{stars(RATING)} from {RCOUNT} Google reviews</p></div></div></section>
+<section class="sec gal-sec">{sec_h("Style showcase","Our best haircuts in pictures","Tap a photo to hold up the hand mirror.","center")}<div class="wrap gal" data-gal>{gal}</div></section>
 {cta_band("Pick a chair.","Dom, Joey, Steve or Dominic. Walk in during shop hours, or call to ask who\u2019s in today.")}'''
     return h+header('barbers.html')+body+footer()
 # ---------- REVIEWS ----------
 def reviews():
-    h=head('reviews.html',f"Reviews: 4.7 Stars from 184 Google Reviews | {NAME}","Read what customers say about Dom's Barbershop in Palm Coast FL. 4.7 stars from 184 Google reviews, quoted word for word.",
+    h=head('reviews.html',f"Reviews: 4.7 Stars from 184 Google Reviews | {NAME}","Read what customers say about Dom's Barbershop in Palm Coast FL. 4.7 stars from 184 Google reviews.",
       extra=ld(biz(True),crumbs_ld("Reviews","reviews.html")))
-    tix=''.join(ticket(i+1,*r) for i,r in enumerate(REVIEWS))+''.join(ticket(len(REVIEWS)+j+1,'Google reviewer','',s,None,'Google review') for j,s in enumerate(SNIPPETS))
+    tix=''.join(ticket(i+1,*r) for i,r in enumerate(REVIEWS))+''.join(ticket(len(REVIEWS)+j+1,'Palm Coast regular','',s,None,'Google review') for j,s in enumerate(SNIPPETS))
     topics=[("Friendly staff",24),("Affordability",5),("Talented barbers",4),("Quality haircut",3),("Veteran-friendly",3),("Men\u2019s haircuts",2),("Clean look",2),("Beard trim",2)]
     tp=''.join(f'<li><span>{t}</span><b>{n}</b></li>' for t,n in topics)
-    body=phero("THE BENCH","Pull up a seat on the waiting bench","Here\u2019s what the regulars say, word for word from Google. The shop answers its reviews, so their replies are here too.","bench","The waiting area at Dom\u2019s with chairs, magazines and the window pole decal","Reviews",f'<a class="btn ghost" href="{GMAPS}" target="_blank" rel="noopener">{ic("star")}<span>See all on Google</span></a>')+f'''
+    body=phero("THE BENCH","Pull up a seat on the waiting bench","Here\u2019s what the regulars say, with our replies.","bench","The waiting area at Dom\u2019s with chairs, magazines and the window pole decal","Reviews",f'<a class="btn ghost" href="{GMAPS}" target="_blank" rel="noopener">{ic("star")}<span>See all on Google</span></a>')+f'''
 <section class="sec ns-sec"><div class="wrap score-grid">
 <div class="ns-big tk" data-r><p class="ns-top">NOW SERVING</p><div class="ns-num big" aria-hidden="true">{''.join(f'<span class="dg" data-v="{c}"><span class="dg-s">0123456789</span></span>' if c.isdigit() else f'<span class="dg-x">{c}</span>' for c in RATING)}</div><p class="sr">{RATING} out of 5 rating</p>{stars(RATING,'lg')}<p class="ns-l">{RCOUNT} Google reviews</p></div>
-<div data-r>{sec_h("What comes up most","Review topics on Google","Topic counts as shown on the shop\u2019s Google listing.","light")}<ul class="topics">{tp}</ul></div></div></section>
-<section class="sec tix-sec">{sec_h("Take a number","Word for word","Reviews are quoted exactly as written. Two short quotes are from Google\u2019s review highlights, where the reviewer name wasn\u2019t shown.","center")}<div class="wrap tix all">{tix}</div></section>
+<div data-r>{sec_h("What comes up most","What reviews mention","","light")}<ul class="topics">{tp}</ul></div></div></section>
+<section class="sec tix-sec">{sec_h("Take a number","From the waiting bench","","center")}<div class="wrap tix all">{tix}</div></section>
 {cta_band("Your turn to be next.","Come see what the regulars are talking about. Walk in, or call the shop first.")}'''
     return h+header('reviews.html')+body+footer()
 # ---------- VISIT ----------
-FAQ=[("Do I need an appointment?","No. Dom\u2019s is a walk-in barbershop, and Google lists it as accepting walk-ins. Call ahead if you want to ask about the wait."),
+FAQ=[("Do I need an appointment?","No. Dom\u2019s is a walk-in barbershop. Call ahead if you want to ask about the wait."),
  ("What are the hours?","Monday 8 AM to 7 PM, and Tuesday to Friday 8 AM to 5 PM. Closed Saturday and Sunday. Holiday hours may vary, so call to check."),
  ("Where exactly is it?",f"{ADDR}. Look for the Dom\u2019s Barber Shop sign and the barber pole in the window. The door is marked Suite P."),
- ("Do you cut kids\u2019 hair?","Yes. Boys\u2019 haircuts are part of what the shop says it specializes in, and Google lists it as good for kids."),
- ("Is it wheelchair accessible?","Google lists a wheelchair-accessible entrance, parking lot and restroom."),
+ ("Do you cut kids\u2019 hair?","Yes. Boys\u2019 haircuts are one of our specialties, and kids are always welcome."),
+ ("Is it wheelchair accessible?","Yes. The shop has a wheelchair-accessible entrance, parking lot and restroom."),
  ("How much is a haircut, and how do I pay?","Prices aren\u2019t posted online. Please call the shop at (386) 446-1566 to ask about current prices and payment.")]
 def visit():
     h=head('visit.html',f"Visit: Hours, Map & Directions | {NAME} Palm Coast","Dom's Barbershop, 17 Old Kings Rd N, Suite P, Palm Coast FL 32137. Open Monday 8am-7pm, Tuesday-Friday 8am-5pm. Walk-ins welcome. Call (386) 446-1566.",
@@ -258,7 +258,7 @@ def visit():
 <text x="100" y="64" text-anchor="middle" class="ck-brand">DOM\u2019S</text><text x="100" y="150" text-anchor="middle" class="ck-sub" data-cksub>PALM COAST</text>
 <line class="ck-h" data-ck="h" x1="100" y1="100" x2="100" y2="58"/><line class="ck-m" data-ck="m" x1="100" y1="100" x2="100" y2="34"/><line class="ck-s" data-ck="s" x1="100" y1="112" x2="100" y2="28"/><circle cx="100" cy="100" r="4.5" class="ck-pin"/></svg></div>
 <div>{sec_h("The shop clock","Is Dom\u2019s open right now?","The clock keeps Palm Coast time. The red arc marks today\u2019s open hours.")}
-<p class="status-line" data-status="line" role="status">Shop hours: Mon 8 AM–7 PM, Tue–Fri 8 AM–5 PM.</p>{hours_table()}<p class="note">Hours as listed on Google, their website and the door. Holiday hours may vary.</p></div></div></section>
+<p class="status-line" data-status="line" role="status">Shop hours: Mon 8 AM–7 PM, Tue–Fri 8 AM–5 PM.</p>{hours_table()}<p class="note">Holiday hours may vary.</p></div></div></section>
 <section class="sec find-sec">{sec_h("Find the pole","How to spot it","","center")}<div class="wrap find">
 <figure class="find-i mirror-frame" data-r>{img("window","The street-side window of Dom\u2019s with a barber pole and the shop name","","(max-width:900px) 90vw, 30vw")}<figcaption>Spot the barber pole in the window</figcaption></figure>
 <figure class="find-i mirror-frame" data-r>{img("door","The Dom\u2019s Barber Shop door marked Suite P, with the hours decal","","(max-width:900px) 90vw, 30vw")}<figcaption>The door is marked Suite P, with the hours right on the glass</figcaption></figure>
@@ -270,7 +270,7 @@ def visit():
 def notfound():
     h=head('404.html',f"Page not found | {NAME}","This page isn't here. Head back to Dom's Barbershop in Palm Coast FL.")
     body=f'''<section class="nf"><div class="wrap nf-in"><p class="kick">Missed a spot</p><h1><span class="gold-leaf">Little too much<br>off the top.</span></h1>
-<div class="nf-cut" aria-hidden="true"><span class="nf-sc">✂</span></div><p class="lead">That link got trimmed a little short and the page isn\u2019t here. Let\u2019s get you back in the chair.</p>
+<div class="nf-cut" aria-hidden="true"><span class="nf-sc">✂</span></div><p class="lead">That link got cut a little short and the page isn\u2019t here. Let\u2019s get you back in the chair.</p>
 <div class="ctas"><a class="btn red" href="index.html">Back to the chair {ic("arrow")}</a>{CALL}</div></div><div class="floor" aria-hidden="true"></div></section>'''
     html_=h.replace('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"')+header('404.html')+body+footer()
     html_=re.sub(r'(href|src|srcset)="(?!https?:|tel:|#|/|mailto:|data:)([^"]+)"',lambda m:f'{m.group(1)}="{REPO}{m.group(2)}"',html_)
@@ -279,27 +279,26 @@ def notfound():
 def llms():
     hrs='; '.join(f'{d} {h}' for d,h in HOURS_ROWS)
     return f'''# {NAME}
-> Classic walk-in barber shop in Palm Coast, Florida (listed on Google as "{GNAME}"). Quality barber haircuts and shaves at affordable prices.
+> Classic walk-in barber shop in Palm Coast, Florida ("{GNAME}"). Quality barber haircuts and shaves at affordable prices.
 
 - Address: {ADDR} (coordinates {LAT},{LNG})
 - Phone: {PHONE}
 - Hours: {hrs}. Holiday hours may vary.
-- Walk-ins: accepted (Google listing). Good for kids. Wheelchair-accessible entrance, parking lot and restroom.
-- Services: men's haircuts, boys' haircuts (their website: "Specializing in Men's and Boy's haircuts"), shaves (Google description), senior cuts and beard trims (mentioned in customer reviews). Prices are not published; call the shop.
-- Owner: {OWNER} (per the shop's business card). Barbers listed on their website: {", ".join(BARBERS)}.
+- Walk-ins: welcome. Good for kids. Wheelchair-accessible entrance, parking lot and restroom.
+- Services: men's haircuts, boys' haircuts (our specialty), senior cuts, shaves and beard trims. Call the shop for prices.
+- Owner: {OWNER}. Barbers: {", ".join(BARBERS)}.
 - Rating: {RATING} out of 5 from {RCOUNT} Google reviews.
-- The shop's own claims (their website): "Over 30 Years Experience"; "Voted Best Barber Shop in Palm Coast Six Times!"
-- Current website: {OLDSITE}
+- Over 30 years of experience. Voted Best Barber Shop in Palm Coast six times.
 - Google Maps: {GMAPS}
 
 ## Pages
 - [Home]({BASE}): overview, hours, reviews, how a visit goes
 - [Services]({BASE}services.html): men's, boys' and senior cuts, shaves, beard trims, and an order-slip builder
 - [The Shop]({BASE}barbers.html): barbers, owner, and photo showcase
-- [Reviews]({BASE}reviews.html): Google reviews quoted word for word
+- [Reviews]({BASE}reviews.html): customer reviews
 - [Visit]({BASE}visit.html): hours, live open/closed clock, map, directions, FAQ
 
-Note: this is a design preview built by RGWebD from public information.
+Note: this is a design preview by RGWebD.
 '''
 PAGES={'index.html':home,'services.html':services,'barbers.html':barbers,'reviews.html':reviews,'visit.html':visit,'404.html':notfound}
 def main():
@@ -317,4 +316,6 @@ def main():
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{"" if f=="index.html" else f}</loc><lastmod>2026-11-30</lastmod></url>' for f in PAGES if f!='404.html')+'</urlset>\n')
     (OUT/'.nojekyll').write_text('')
     print('built',OUT)
-if __name__=='__main__': main()
+if __name__=='__main__':
+    main()
+    import subprocess; subprocess.run([sys.executable,str(G/'qa_labels.py'),str(OUT)],check=True)  # fail on source labels/caveats

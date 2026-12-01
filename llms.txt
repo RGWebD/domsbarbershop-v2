@@ -1,22 +1,21 @@
 # Dom's Barbershop
-> Classic walk-in barber shop in Palm Coast, Florida (listed on Google as "Dom's Barber Shop"). Quality barber haircuts and shaves at affordable prices.
+> Classic walk-in barber shop in Palm Coast, Florida ("Dom's Barber Shop"). Quality barber haircuts and shaves at affordable prices.
 
 - Address: 17 Old Kings Rd N, Suite P, Palm Coast, FL 32137 (coordinates 29.5576773,-81.2195336)
 - Phone: (386) 446-1566
 - Hours: Monday 8 AM – 7 PM; Tuesday 8 AM – 5 PM; Wednesday 8 AM – 5 PM; Thursday 8 AM – 5 PM; Friday 8 AM – 5 PM; Saturday Closed; Sunday Closed. Holiday hours may vary.
-- Walk-ins: accepted (Google listing). Good for kids. Wheelchair-accessible entrance, parking lot and restroom.
-- Services: men's haircuts, boys' haircuts (their website: "Specializing in Men's and Boy's haircuts"), shaves (Google description), senior cuts and beard trims (mentioned in customer reviews). Prices are not published; call the shop.
-- Owner: Dominic DiGirolamo (per the shop's business card). Barbers listed on their website: Dom, Joey, Steve, Dominic.
+- Walk-ins: welcome. Good for kids. Wheelchair-accessible entrance, parking lot and restroom.
+- Services: men's haircuts, boys' haircuts (our specialty), senior cuts, shaves and beard trims. Call the shop for prices.
+- Owner: Dominic DiGirolamo. Barbers: Dom, Joey, Steve, Dominic.
 - Rating: 4.7 out of 5 from 184 Google reviews.
-- The shop's own claims (their website): "Over 30 Years Experience"; "Voted Best Barber Shop in Palm Coast Six Times!"
-- Current website: https://domsbarbershoppalmcoast.com/
+- Over 30 years of experience. Voted Best Barber Shop in Palm Coast six times.
 - Google Maps: https://www.google.com/maps/place/Dom's+Barber+Shop/@29.5576773,-81.2195336,17z/
 
 ## Pages
 - [Home](https://rgwebd.github.io/domsbarbershop-v2/): overview, hours, reviews, how a visit goes
 - [Services](https://rgwebd.github.io/domsbarbershop-v2/services.html): men's, boys' and senior cuts, shaves, beard trims, and an order-slip builder
 - [The Shop](https://rgwebd.github.io/domsbarbershop-v2/barbers.html): barbers, owner, and photo showcase
-- [Reviews](https://rgwebd.github.io/domsbarbershop-v2/reviews.html): Google reviews quoted word for word
+- [Reviews](https://rgwebd.github.io/domsbarbershop-v2/reviews.html): customer reviews
 - [Visit](https://rgwebd.github.io/domsbarbershop-v2/visit.html): hours, live open/closed clock, map, directions, FAQ
 
-Note: this is a design preview built by RGWebD from public information.
+Note: this is a design preview by RGWebD.
